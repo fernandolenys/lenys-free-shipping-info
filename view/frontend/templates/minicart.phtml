@@ -1,0 +1,16 @@
+<?php
+/** @var $block \Lenys\FreeShippingInfo\Block\Cart */
+$limit = 0;
+if ($block->helper->getFreeShippingType() == '1') {
+    $limit = $block->helper->getQty();
+} elseif ($block->helper->getFreeShippingType() == '2') {
+    $limit = $block->helper->getAmount();
+}
+?>
+<script>
+window.freeShippingConfig = {
+    limit: <?= (float) $limit ?>,
+    messageTemplate: "<?= $block->escapeJs($block->getMessageTemplate()) ?>",
+    freeShippingBy: <?= (int) $block->helper->getFreeShippingType() ?>
+};
+</script>

@@ -1,0 +1,82 @@
+// Free shipping progress bar (cart page, checkout and minicart)
+
+@lenys-fsi__track-color: #e8e8e8;
+@lenys-fsi__bar-color: #1979c3;
+@lenys-fsi__label-color: #575757;
+@lenys-fsi__height: 22px;
+@lenys-fsi__limit-width: 74px; // space reserved at the right for the goal amount
+
+& when (@media-common = true) {
+    #free_shipping_message {
+        margin: 0 0 15px;
+        font-size: 13px;
+        line-height: 1.4;
+
+        > div:first-child {
+            margin-bottom: 8px;
+        }
+
+        // The bar's % width is relative to the content box, so it never reaches the goal amount on the right
+        .progress-container {
+            position: relative;
+            box-sizing: border-box;
+            height: @lenys-fsi__height;
+            padding-right: @lenys-fsi__limit-width;
+
+            // Track
+            &:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: @lenys-fsi__limit-width;
+                bottom: 0;
+                left: 0;
+                border-radius: @lenys-fsi__height;
+                background: @lenys-fsi__track-color;
+                box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08);
+            }
+        }
+
+        // Filled part: its width comes from the knockout binding
+        .progress-bar {
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+            height: 100%;
+            min-width: 5.5em; // keeps the current subtotal readable when the cart is almost empty
+            max-width: 100%;
+            padding: 0 10px;
+            border-radius: @lenys-fsi__height;
+            background: @lenys-fsi__bar-color;
+            transition: width .4s ease;
+            text-align: right;
+        }
+
+        .current-subtotal,
+        .limit {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: @lenys-fsi__height;
+            white-space: nowrap;
+        }
+
+        .current-subtotal {
+            color: #fff;
+        }
+
+        // Goal amount, right after the end of the track
+        .limit {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: @lenys-fsi__limit-width - 8px;
+            text-align: right;
+            color: @lenys-fsi__label-color;
+        }
+    }
+
+    // Tighter spacing inside the minicart dropdown
+    .block-minicart #free_shipping_message {
+        margin: 10px 0;
+    }
+}

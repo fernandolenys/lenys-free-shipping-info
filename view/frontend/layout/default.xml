@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- PHP block renders window.freeShippingConfig inside Magento's built-in minicart.addons container -->
+        <referenceContainer name="minicart.addons">
+            <block class="Lenys\FreeShippingInfo\Block\Cart"
+                   name="minicart.free.shipping.message"
+                   template="Lenys_FreeShippingInfo::minicart.phtml"/>
+        </referenceContainer>
+        <!-- JS component rendered inside minicart_content via the promotions display area -->
+        <referenceBlock name="minicart">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="minicart_content" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="free-shipping-message" xsi:type="array">
+                                    <item name="component" xsi:type="string">Lenys_FreeShippingInfo/js/free_shipping_message</item>
+                                    <item name="config" xsi:type="array">
+                                        <item name="template" xsi:type="string">Lenys_FreeShippingInfo/cart</item>
+                                    </item>
+                                    <item name="displayArea" xsi:type="string">promotions</item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

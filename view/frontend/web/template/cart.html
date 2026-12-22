@@ -1,0 +1,13 @@
+<!-- ko if: isVisible() -->
+<div id="free_shipping_message">
+    <div>
+        <span data-bind="html: message"></span>
+    </div>
+    <div class="progress-container">
+        <div class="progress-bar" data-bind="style: {width: bar_percentage, display: display}">
+            <span class="current-subtotal" data-bind="text: subtotal_price"></span>
+        </div>
+        <span class="limit" data-bind="text: limit_price"></span>
+    </div>
+</div>
+<!-- /ko -->

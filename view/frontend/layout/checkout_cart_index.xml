@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * checkout_cart_index.xml
+ *
+ * @copyright Copyright © 2020 Bold Commerce BV. All rights reserved.
+ * @author    dev@boldcommerce.nl
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="checkout.cart.container">
+            <block  class="Lenys\FreeShippingInfo\Block\Cart" name="free.shipping.message" after="totals" template="Lenys_FreeShippingInfo::cart.phtml" />
+        </referenceContainer>
+    </body>
+</page>

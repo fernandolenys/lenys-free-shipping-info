@@ -1,0 +1,45 @@
+<?php
+/** @var $block \Lenys\FreeShippingInfo\Block\Cart */
+if (!$block->isEnabled()) {
+    return;
+}
+$limit = 0;
+if ($block->helper->getFreeShippingType() == '1') {
+    $limit = $block->helper->getQty();
+} elseif ($block->helper->getFreeShippingType() == '2') {
+    $limit = $block->helper->getAmount();
+}
+?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "free-shipping-message": {
+                    "component": "Lenys_FreeShippingInfo/js/free_shipping_message",
+                    "config": {
+                        "limit": <?= (float) $limit ?>,
+                        "message_template": "<?= $block->escapeJs($block->getMessageTemplate()) ?>",
+                        "free_shipping_by": <?= (int) $block->helper->getFreeShippingType() ?>
+                    }
+                }
+            }
+        }
+    }
+}
+</script>
+<!-- ko scope: 'free-shipping-message' -->
+<!-- ko if: isVisible() -->
+<div id="free_shipping_message">
+    <div>
+        <span data-bind="html: message"></span>
+    </div>
+    <div class="progress-container">
+        <div class="progress-bar" data-bind="style: {width: bar_percentage, display: display}">
+            <span class="current-subtotal" data-bind="text: subtotal_price"></span>
+        </div>
+        <span class="limit" data-bind="text: limit_price"></span>
+    </div>
+</div>
+<!-- /ko -->
+<!-- /ko -->

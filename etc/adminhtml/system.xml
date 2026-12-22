@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+	<system>
+		<tab id="lenys" translate="label" sortOrder="999">
+			<label>Lenys</label>
+		</tab>
+		<section id="lenys_freeshipping" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+			<label>Free Shipping Message</label>
+			<tab>lenys</tab>
+			<resource>Lenys_FreeShippingInfo::config_lenys_freeshippinginfo</resource>
+			<group id="message" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+				<label>Free Shipping Message</label>
+				<field id ="show_in_cart" sortOrder="1" type="select" showInDefault="1" showInWebsite="1" showInStore="0">
+					<label>Show in cart</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<comment>Toggle visibility message on the cart page</comment>
+				</field>
+				<field id="free_shipping_type" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Free Shipping by</label>
+					<comment/>
+					<source_model>Lenys\FreeShippingInfo\Model\Config\Source\FreeShippingType</source_model>
+				</field>
+				<field id="message" type="text" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Message</label>
+					<comment/>
+				</field>
+				<field id="qty" type="text" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Qty of products</label>
+					<comment>Less or equal quantity of products to show</comment>
+				</field>
+				<field id="grand_total" type="text" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Minimum Purchase Amount</label>
+					<comment></comment>
+				</field>
+			</group>
+		</section>
+	</system>
+</config>
