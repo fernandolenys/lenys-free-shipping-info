@@ -63,6 +63,18 @@ class Data extends AbstractHelper
     }
 
     /**
+     * Cart page container for the free shipping message (Cart > Position)
+     *
+     * @return string
+     */
+    public function getCartPosition()
+    {
+        $position = (string)$this->scopeConfig->getValue('lenys_freeshipping/cart/position', ScopeInterface::SCOPE_STORE);
+
+        return $position !== '' ? $position : \Lenys\FreeShippingInfo\Model\Config\Source\CartPosition::DEFAULT_CONTAINER;
+    }
+
+    /**
      * "Show in cart" setting
      *
      * @return bool

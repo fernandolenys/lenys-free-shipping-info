@@ -6,6 +6,9 @@
 				<enabled>1</enabled>
 				<message/>
 			</message>
+			<cart>
+				<position>checkout.cart.container</position>
+			</cart>
 			<style>
 				<text_color>#333333</text_color>
 				<bar_color>#1979c3</bar_color>

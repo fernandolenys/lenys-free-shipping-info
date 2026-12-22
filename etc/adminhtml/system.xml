@@ -15,14 +15,6 @@
 					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
 					<comment>When disabled, the free shipping message is hidden everywhere (cart, minicart and checkout) and shipping rates are no longer set to zero.</comment>
 				</field>
-				<field id ="show_in_cart" sortOrder="1" type="select" showInDefault="1" showInWebsite="1" showInStore="0">
-					<label>Show in cart</label>
-					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-					<comment>Toggle visibility message on the cart page</comment>
-					<depends>
-						<field id="enabled">1</field>
-					</depends>
-				</field>
 				<field id="free_shipping_type" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 					<label>Free Shipping by</label>
 					<comment/>
@@ -53,6 +45,32 @@
 						<field id="enabled">1</field>
 					</depends>
 				</field>
+			</group>
+			<group id="cart" sortOrder="15" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+				<label>Cart</label>
+				<depends>
+					<field id="lenys_freeshipping/message/enabled">1</field>
+				</depends>
+				<field id="show_in_cart" sortOrder="10" type="select" showInDefault="1" showInWebsite="1" showInStore="0" translate="label comment">
+					<label>Show in cart</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<config_path>lenys_freeshipping/message/show_in_cart</config_path>
+					<comment>Toggle visibility message on the cart page</comment>
+				</field>
+				<field id="position" sortOrder="20" type="select" showInDefault="1" showInWebsite="1" showInStore="1" translate="label comment">
+					<label>Position</label>
+					<source_model>Lenys\FreeShippingInfo\Model\Config\Source\CartPosition</source_model>
+					<comment>Container of the cart page where the free shipping message is added.</comment>
+					<depends>
+						<field id="show_in_cart">1</field>
+					</depends>
+				</field>
+			</group>
+			<group id="checkout" sortOrder="17" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+				<label>Checkout</label>
+				<depends>
+					<field id="lenys_freeshipping/message/enabled">1</field>
+				</depends>
 			</group>
 			<group id="style" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 				<label>Style</label>
