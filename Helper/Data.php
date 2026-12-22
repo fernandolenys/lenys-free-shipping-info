@@ -25,6 +25,46 @@ class Data extends AbstractHelper
     }
 
     /**
+     * Module master switch (Stores > Configuration > Lenys > Free Shipping Message > Enable)
+     *
+     * @return bool
+     */
+    public function isModuleEnabled()
+    {
+        return $this->scopeConfig->isSetFlag('lenys_freeshipping/message/enabled', ScopeInterface::SCOPE_STORE);
+    }
+
+    /**
+     * Style colors (Stores > Configuration > Lenys > Free Shipping Message > Style), as CSS custom properties.
+     * Only valid hex colors are returned, so the values are safe to print in a <style> tag.
+     *
+     * @return array<string, string> CSS variable name => color
+     */
+    public function getStyleVariables()
+    {
+        $map = [
+            '--lenys-fsi-text-color' => 'text_color',
+            '--lenys-fsi-bar-color' => 'bar_color',
+            '--lenys-fsi-bar-bg' => 'bar_background_color',
+        ];
+
+        $variables = [];
+        foreach ($map as $variable => $field) {
+            $color = trim((string)$this->scopeConfig->getValue(
+                'lenys_freeshipping/style/' . $field,
+                ScopeInterface::SCOPE_STORE
+            ));
+            if (preg_match(\Lenys\FreeShippingInfo\Model\Config\Backend\Color::PATTERN, $color)) {
+                $variables[$variable] = $color;
+            }
+        }
+
+        return $variables;
+    }
+
+    /**
+     * "Show in cart" setting
+     *
      * @return bool
      */
     public function isEnabled()

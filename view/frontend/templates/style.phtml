@@ -1,0 +1,15 @@
+<?php
+/**
+ * Admin style colors for the free shipping message (Stores > Configuration > Lenys > Free Shipping Message > Style)
+ *
+ * @var $block \Magento\Framework\View\Element\Template
+ * @var $secureRenderer \Magento\Framework\View\Helper\SecureHtmlRenderer
+ * @var $viewModel \Lenys\FreeShippingInfo\ViewModel\Style
+ */
+$viewModel = $block->getData('view_model');
+$css = $viewModel->getCss();
+if ($css === '') {
+    return;
+}
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('style', [], $css, false) ?>

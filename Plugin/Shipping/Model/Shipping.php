@@ -21,7 +21,7 @@ class Shipping{
         $result
     ) {
 
-        if($this->helper->isEnabled()){
+        if($this->helper->isModuleEnabled() && $this->helper->isEnabled()){
             $quote = $this->cart->getQuote();
             if(!$quote) return $result;
             $subtotal = $quote->getData("subtotal");

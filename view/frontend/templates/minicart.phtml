@@ -9,6 +9,7 @@ if ($block->helper->getFreeShippingType() == '1') {
 ?>
 <script>
 window.freeShippingConfig = {
+    enabled: <?= $block->isModuleEnabled() ? 'true' : 'false' ?>,
     limit: <?= (float) $limit ?>,
     messageTemplate: "<?= $block->escapeJs($block->getMessageTemplate()) ?>",
     freeShippingBy: <?= (int) $block->helper->getFreeShippingType() ?>

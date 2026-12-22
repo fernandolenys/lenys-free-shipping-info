@@ -25,6 +25,7 @@ class OnepagePlugin
             $node = &$node[$key];
         }
 
+        $node['enabled']          = $this->helper->isModuleEnabled();
         $node['limit']            = $limit;
         $node['message_template'] = (string) ($this->helper->getMessage() ?? '');
         $node['free_shipping_by'] = $type;

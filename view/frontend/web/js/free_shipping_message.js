@@ -24,6 +24,15 @@ define([
             this.free_shipping_by = config.free_shipping_by || globalConfig.freeShippingBy;
             this.limit_price = ko.observable("");
             this.subtotal_price = ko.observable("");
+
+            // Module master switch (admin "Enable"): config from the cart page / checkout, or the minicart global config
+            var enabled = config.hasOwnProperty('enabled') ? config.enabled
+                : (globalConfig.hasOwnProperty('enabled') ? globalConfig.enabled : true);
+            if (!enabled) {
+                this.isVisible(false);
+                return this;
+            }
+
             var self = this;
             var cartData = customerData.get('cart');
 

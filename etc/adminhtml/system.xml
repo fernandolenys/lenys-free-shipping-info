@@ -10,27 +10,72 @@
 			<resource>Lenys_FreeShippingInfo::config_lenys_freeshippinginfo</resource>
 			<group id="message" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 				<label>Free Shipping Message</label>
+				<field id="enabled" type="select" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1" translate="label comment">
+					<label>Enable</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<comment>When disabled, the free shipping message is hidden everywhere (cart, minicart and checkout) and shipping rates are no longer set to zero.</comment>
+				</field>
 				<field id ="show_in_cart" sortOrder="1" type="select" showInDefault="1" showInWebsite="1" showInStore="0">
 					<label>Show in cart</label>
 					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
 					<comment>Toggle visibility message on the cart page</comment>
+					<depends>
+						<field id="enabled">1</field>
+					</depends>
 				</field>
 				<field id="free_shipping_type" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 					<label>Free Shipping by</label>
 					<comment/>
 					<source_model>Lenys\FreeShippingInfo\Model\Config\Source\FreeShippingType</source_model>
+					<depends>
+						<field id="enabled">1</field>
+					</depends>
 				</field>
 				<field id="message" type="text" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 					<label>Message</label>
 					<comment/>
+					<depends>
+						<field id="enabled">1</field>
+					</depends>
 				</field>
 				<field id="qty" type="text" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 					<label>Qty of products</label>
 					<comment>Less or equal quantity of products to show</comment>
+					<depends>
+						<field id="enabled">1</field>
+						<field id="free_shipping_type">1</field>
+					</depends>
 				</field>
 				<field id="grand_total" type="text" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 					<label>Minimum Purchase Amount</label>
 					<comment></comment>
+					<depends>
+						<field id="enabled">1</field>
+					</depends>
+				</field>
+			</group>
+			<group id="style" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+				<label>Style</label>
+				<depends>
+					<field id="lenys_freeshipping/message/enabled">1</field>
+				</depends>
+				<field id="text_color" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" translate="label comment">
+					<label>Text Color</label>
+					<frontend_model>Lenys\FreeShippingInfo\Block\Adminhtml\System\Config\ColorPicker</frontend_model>
+					<backend_model>Lenys\FreeShippingInfo\Model\Config\Backend\Color</backend_model>
+					<comment>Color of the free shipping message. Hex color, e.g. #333333.</comment>
+				</field>
+				<field id="bar_color" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" translate="label comment">
+					<label>Bar Color</label>
+					<frontend_model>Lenys\FreeShippingInfo\Block\Adminhtml\System\Config\ColorPicker</frontend_model>
+					<backend_model>Lenys\FreeShippingInfo\Model\Config\Backend\Color</backend_model>
+					<comment>Color of the filled part of the progress bar. The current subtotal is shown in white inside it, so use a dark enough color.</comment>
+				</field>
+				<field id="bar_background_color" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" translate="label comment">
+					<label>Bar Background Color</label>
+					<frontend_model>Lenys\FreeShippingInfo\Block\Adminhtml\System\Config\ColorPicker</frontend_model>
+					<backend_model>Lenys\FreeShippingInfo\Model\Config\Backend\Color</backend_model>
+					<comment>Color of the empty part (track) of the progress bar.</comment>
 				</field>
 			</group>
 		</section>

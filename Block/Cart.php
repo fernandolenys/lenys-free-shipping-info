@@ -47,7 +47,15 @@ class Cart extends \Magento\Framework\View\Element\Template
      */
     public function isEnabled()
     {
-        return $this->helper->isEnabled();
+        return $this->helper->isModuleEnabled() && $this->helper->isEnabled();
+    }
+
+    /**
+     * @return bool
+     */
+    public function isModuleEnabled()
+    {
+        return $this->helper->isModuleEnabled();
     }
 
     /**

@@ -1,4 +1,6 @@
 // Free shipping progress bar (cart page, checkout and minicart)
+// Colors can be changed in the admin (Free Shipping Message > Style): they arrive as CSS variables,
+// declared by templates/style.phtml; the LESS values below are the fallbacks.
 
 @lenys-fsi__track-color: #e8e8e8;
 @lenys-fsi__bar-color: #1979c3;
@@ -9,6 +11,7 @@
 & when (@media-common = true) {
     #free_shipping_message {
         margin: 0 0 15px;
+        color: var(--lenys-fsi-text-color, inherit);
         font-size: 13px;
         line-height: 1.4;
 
@@ -32,7 +35,7 @@
                 bottom: 0;
                 left: 0;
                 border-radius: @lenys-fsi__height;
-                background: @lenys-fsi__track-color;
+                background: var(--lenys-fsi-bar-bg, @lenys-fsi__track-color);
                 box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08);
             }
         }
@@ -47,7 +50,7 @@
             max-width: 100%;
             padding: 0 10px;
             border-radius: @lenys-fsi__height;
-            background: @lenys-fsi__bar-color;
+            background: var(--lenys-fsi-bar-color, @lenys-fsi__bar-color);
             transition: width .4s ease;
             text-align: right;
         }
