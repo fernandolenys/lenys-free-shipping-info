@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Moves the free shipping message block on the cart page (Cart > Position) -->
+    <type name="Magento\Checkout\Controller\Cart\Index">
+        <plugin name="lenys_free_shipping_cart_position" type="Lenys\FreeShippingInfo\Plugin\Checkout\Controller\Cart\IndexPlugin"/>
+    </type>
+</config>
