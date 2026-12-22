@@ -19,11 +19,11 @@ class OnepagePlugin
             ? (float) $this->helper->getQty()
             : (float) $this->helper->getAmount();
 
-        $path = ['components', 'checkout', 'children', 'free-shipping-message', 'config'];
-        $node = &$jsLayout;
-        foreach ($path as $key) {
-            $node = &$node[$key];
+        // Declared in view/frontend/layout/checkout_index_index.xml (sidebar > "summary" region)
+        if (!isset($jsLayout['components']['checkout']['children']['sidebar']['children']['free-shipping-message'])) {
+            return $result;
         }
+        $node = &$jsLayout['components']['checkout']['children']['sidebar']['children']['free-shipping-message']['config'];
 
         $node['enabled']          = $this->helper->isModuleEnabled();
         $node['limit']            = $limit;

@@ -8,11 +8,18 @@
                         <item name="components" xsi:type="array">
                             <item name="checkout" xsi:type="array">
                                 <item name="children" xsi:type="array">
-                                    <item name="free-shipping-message" xsi:type="array">
-                                        <item name="component" xsi:type="string">Lenys_FreeShippingInfo/js/free_shipping_message</item>
-                                        <item name="displayArea" xsi:type="string">sidebar</item>
-                                        <item name="config" xsi:type="array">
-                                            <item name="template" xsi:type="string">Lenys_FreeShippingInfo/cart</item>
+                                    <item name="sidebar" xsi:type="array">
+                                        <item name="children" xsi:type="array">
+                                            <!-- Rendered in the "summary" region of Magento_Checkout/sidebar.html, before the order summary -->
+                                            <item name="free-shipping-message" xsi:type="array">
+                                                <item name="component" xsi:type="string">Lenys_FreeShippingInfo/js/free_shipping_message</item>
+                                                <item name="displayArea" xsi:type="string">summary</item>
+                                                <!-- Insertion index among the sidebar children: 0 = first, before "summary" -->
+                                                <item name="sortOrder" xsi:type="string">0</item>
+                                                <item name="config" xsi:type="array">
+                                                    <item name="template" xsi:type="string">Lenys_FreeShippingInfo/cart</item>
+                                                </item>
+                                            </item>
                                         </item>
                                     </item>
                                 </item>
