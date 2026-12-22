@@ -17,7 +17,7 @@
                    name="minicart.free.shipping.message"
                    template="Lenys_FreeShippingInfo::minicart.phtml"/>
         </referenceContainer>
-        <!-- JS component rendered inside minicart_content via the promotions display area -->
+        <!-- JS component rendered inside minicart_content, in the "promotion" region of Magento_Checkout/minicart/content.html -->
         <referenceBlock name="minicart">
             <arguments>
                 <argument name="jsLayout" xsi:type="array">
@@ -29,7 +29,7 @@
                                     <item name="config" xsi:type="array">
                                         <item name="template" xsi:type="string">Lenys_FreeShippingInfo/cart</item>
                                     </item>
-                                    <item name="displayArea" xsi:type="string">promotions</item>
+                                    <item name="displayArea" xsi:type="string">promotion</item>
                                 </item>
                             </item>
                         </item>
