@@ -45,6 +45,15 @@
 						<field id="enabled">1</field>
 					</depends>
 				</field>
+				<field id="free_shipping_methods" type="multiselect" sortOrder="30" showInWebsite="1" showInStore="1" showInDefault="1" translate="label comment">
+					<label>Free Shipping Methods</label>
+					<source_model>Lenys\FreeShippingInfo\Model\Config\Source\ShippingMethods</source_model>
+					<can_be_empty>1</can_be_empty>
+					<comment>Shipping methods that become free when the minimum purchase amount is reached. If none is selected, all methods become free.</comment>
+					<depends>
+						<field id="enabled">1</field>
+					</depends>
+				</field>
 			</group>
 			<group id="cart" sortOrder="15" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
 				<label>Cart</label>

@@ -38,6 +38,7 @@ Add  free shipping message in cart
 ## Configuration
 
  - message (lenys_freeshipping/message/message)
+ - free shipping methods (lenys_freeshipping/message/free_shipping_methods): methods set to zero when the minimum purchase amount is reached; none selected = all methods
 
 
 ## Specifications

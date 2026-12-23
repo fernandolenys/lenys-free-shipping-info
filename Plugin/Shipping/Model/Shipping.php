@@ -26,8 +26,13 @@ class Shipping{
             if(!$quote) return $result;
             $subtotal = $quote->getData("subtotal");
             if( $subtotal >= $this->helper->getAmount()){
+                $freeMethods = $this->helper->getFreeShippingMethods();
                 foreach ($result->getResult()->getAllRates() as $rate) {
-                    $rate->setPrice(0);
+                    $code = $rate->getCarrier() . '_' . $rate->getMethod();
+                    // No method selected in the admin: all methods are free
+                    if (!$freeMethods || in_array($code, $freeMethods, true)) {
+                        $rate->setPrice(0);
+                    }
                 }
             }
         }

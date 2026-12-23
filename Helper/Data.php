@@ -121,6 +121,21 @@ class Data extends AbstractHelper
     }
     
 
+    /**
+     * Shipping methods that become free when the minimum amount is reached ("carrier_method" codes)
+     *
+     * @return string[] empty when no method is selected, meaning all methods
+     */
+    public function getFreeShippingMethods(): array
+    {
+        $methods = (string)$this->scopeConfig->getValue(
+            'lenys_freeshipping/message/free_shipping_methods',
+            ScopeInterface::SCOPE_STORE
+        );
+
+        return array_values(array_filter(array_map('trim', explode(',', $methods)), 'strlen'));
+    }
+
     public function getFreeShippingType(){
         
         $config_path = "lenys_freeshipping/message/free_shipping_type";
